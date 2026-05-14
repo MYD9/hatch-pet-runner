@@ -3,8 +3,10 @@
 Hatch Pet Runner 是一个Windows 桌面小工具，用于运行 Hatch Pet 格式的桌面宠物包。它可以安装包含 pet.json 和 spritesheet.webp 的压缩包，把宠物显示在桌面上，支持透明背景、可拖动。
 ## 宠物压缩包格式
 程序可识别的 .zip 压缩包内容必须包含：
+```powershell
 pet.json
 spritesheet.webp
+```
 也可以是一个文件夹，里面放这两个文件。
 pet.json 格式示例
 json
@@ -27,22 +29,30 @@ json
 双击：播放挥手动画
 ## 宠物存放路径
 所有已安装宠物保存在：
+```powershell
 plaintext
 %LOCALAPPDATA%\HatchPetRunner\pets
+```
 ## 编译打包
 需要 Python 环境，并安装依赖：
 bash
 ## 运行
+```powershell
 pip install -r requirements.txt
 pyinstaller --noconfirm --onefile --windowed --name HatchPetRunner pet_runner.py
+```
 生成的主程序：dist/HatchPetRunner.exe
 ## 调试版本（带控制台）：
 bash
 ## 运行
+```powershell
 pyinstaller --noconfirm --onefile --console --name HatchPetRunnerDebug pet_runner.py
+```
 ## 运行日志位置：
+```powershell
 plaintext
 %LOCALAPPDATA%\HatchPetRunner\runner.log
+```
 
 # Hatch Pet Runner
 
