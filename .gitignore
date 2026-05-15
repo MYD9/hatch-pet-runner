@@ -1,6 +1,7 @@
 __pycache__/
 build/
 dist/
+HatchPetRunner-release/
 *.spec
 *.zip
 *.exe

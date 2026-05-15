@@ -5,5 +5,6 @@ if (-not (Test-Path -LiteralPath $Python)) {
     $Python = "python"
 }
 
-& $Python -m pip install pillow pyinstaller
-& $Python -m PyInstaller --noconfirm --onefile --windowed --name HatchPetRunner pet_runner.py
+& $Python -m pip install -r requirements.txt
+& $Python -m PyInstaller --noconfirm --onefile --windowed --name HatchPetRunner --add-data "assets;assets" pet_runner.py
+& $Python -m PyInstaller --noconfirm --onefile --console --name HatchPetRunnerDebug --add-data "assets;assets" pet_runner.py

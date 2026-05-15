@@ -60,6 +60,19 @@ Small Windows desktop runner for Hatch Pet packages. It installs zipped
 `pet.json` + `spritesheet.webp` packages and displays them as transparent,
 draggable desktop pets.
 
+## Features
+
+- Installs Hatch Pet `.zip` packages.
+- Shows transparent always-on-top desktop pets.
+- Wandering is enabled by default; pets roam around the visible desktop.
+- Simulated emoji sticker mode is available but disabled by default. It shows
+  sticker windows only and does not create Desktop files.
+- Double-click a pet to open chat.
+- Chat supports:
+  - OpenAI-compatible chat completion APIs.
+  - Local command bridges such as `claude -p "{prompt}" --output-format text`
+    or `codex exec "{prompt}"`.
+
 ## Pet Zip Format
 
 The app installs a `.zip` containing either:
@@ -88,8 +101,9 @@ cells, 8 columns by 9 animation rows.
 - Start: automatically launches the first installed pet.
 - Left-drag: move the pet. Drag left/right to play directional movement.
 - Hover: slightly enlarges the pet and slows the hover animation.
+- Double-click: open chat.
 - Right-click: choose animation state, resize, or quit.
-- Double-click: play waving.
+- Right-click settings: toggle wandering, toggle emoji stickers, configure chat.
 
 Installed pets are stored in:
 
@@ -103,7 +117,7 @@ Use the bundled Python runtime or any Python with Pillow and PyInstaller:
 
 ```powershell
 python -m pip install -r requirements.txt
-python -m PyInstaller --noconfirm --onefile --windowed --name HatchPetRunner pet_runner.py
+python -m PyInstaller --noconfirm --onefile --windowed --name HatchPetRunner --add-data "assets;assets" pet_runner.py
 ```
 
 The executable will be written to `dist\HatchPetRunner.exe`.
@@ -114,3 +128,17 @@ Runtime logs are written to:
 ```text
 %LOCALAPPDATA%\HatchPetRunner\runner.log
 ```
+
+## Agent Bridge Notes
+
+The local command bridge is experimental and stateless: each chat message runs
+one command and returns stdout. Users must install and authenticate the tool
+themselves. Suggested templates:
+
+```text
+claude -p "{prompt}" --output-format text
+codex exec "{prompt}"
+```
+
+Commands run with stdin closed to reduce the chance of a CLI hanging while
+waiting for interactive input.
